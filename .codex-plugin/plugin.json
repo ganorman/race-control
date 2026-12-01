@@ -1,0 +1,17 @@
+{
+  "interface": {
+    "capabilities": [],
+    "category": "Productivity",
+    "defaultPrompt": "Use RACE CONTROL to analyze this task, determine the execution plan, select suitable AI platforms and effort levels, and coordinate work under my authorization.",
+    "developerName": "RACE CONTROL contributors",
+    "displayName": "RACE CONTROL",
+    "longDescription": "A portable, skills-based operating system for planning, delegating, coordinating, reviewing and accepting complex AI-assisted work. The originating AI retains global direction and final acceptance.",
+    "shortDescription": "AI work orchestration"
+  },
+  "name": "race-control",
+  "version": "0.1.1",
+  "description": "Portable AI work orchestration: task analysis, model selection, delegation, session control, independent review and quality gates.",
+  "keywords": ["agent-orchestration", "delegation", "multi-agent", "quality-control", "skills"],
+  "license": "MIT",
+  "skills": "./skills"
+}
