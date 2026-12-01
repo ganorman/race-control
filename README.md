@@ -110,6 +110,14 @@ Paths are relative to the project root. Each external AI receives only the files
 
 The core is Markdown and ordinary files. It can be adapted manually to Claude Code, Codex, Antigravity, OpenCode, Manus and other compatible AI systems. Installation conventions differ; follow each platform's current official documentation. Do not assume that a platform automatically discovers this repository's skills.
 
+## Detailed guides
+
+- [Installation by platform](docs/INSTALLATION.md)
+- [End-to-end operating workflow](docs/WORKFLOW.md)
+- [Delegation and handoff guide](docs/DELEGATION.md)
+- [Frequently asked questions](docs/FAQ.md)
+- [Contribution guidelines](CONTRIBUTING.md)
+
 ## Repository map
 
 - `skills/` — 14 portable skill instructions.
