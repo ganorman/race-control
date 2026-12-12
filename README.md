@@ -1,142 +1,57 @@
-# RACE CONTROL
+# Race Control v2.0.0
 
-**Portable, skills-based orchestration for complex AI-assisted work.**
+**Metodología general, portable y multiplataforma para dirigir trabajo complejo con IA, verificar artefactos reales, delegar en paralelo y elegir modelo y esfuerzo sin fricción.**
 
-RACE CONTROL helps an AI system plan complex work, decide what to delegate, select suitable AI platforms and model effort, coordinate parallel sessions, inspect external contributions, manage incidents and verify final deliverables.
+Race Control parte de un principio simple: **la calidad y la eficiencia van primero**. La IA con la que inicias la conversación actúa como **Director de Carrera** (mantiene el contexto global, define el contrato, coordina, integra y valida), sin transferir la autoridad final a los ejecutores ni atar tu flujo a un único proveedor o plan de suscripción.
 
-It uses Formula 1 race direction as an operating metaphor. Terms such as Race Director, Yellow Flag and Safety Car are functional analogies only; this project is not an FIA rulebook and does not claim official FIA equivalence.
+---
 
-## Core governance rule
+## Arquitectura en 4 capas
 
-The originating AI remains the **Race Director**. It retains global context, task decomposition, priorities, dependency resolution, integration, conflict arbitration, user approvals and final acceptance. Other AI systems receive bounded task assignments only. Delegating work does not transfer global command.
+1. **Núcleo universal (`skills/`, `agents/`, `templates/`):** 100 % Markdown, cero dependencias obligatorias, neutral de plataforma y de sistema operativo.
+2. **Adaptadores de plataforma (`adapters/`):** guías ligeras y manifiestos nativos para **Google Antigravity / Gemini**, **Claude Code**, **OpenAI Codex**, **OpenCode** y **Manus AI**.
+3. **Módulos opcionales (`modules/`):** apagados por defecto (*opt-in*). Actívalos solo cuando los necesites: control de cuota/presupuesto, bahía manual aislada, revisión profunda previa y seguridad/saneamiento de contenido externo.
+4. **Perfiles de dominio (`profiles/`):** guías bajo demanda según el entregable (`software`, `investigacion`, `documentos-oficina`, `propuestas`, `operaciones-sop`).
 
-## What it does
+---
 
-1. Defines a bounded work contract and observable acceptance criteria.
-2. Decomposes the full task into atomic work items before execution.
-3. Analyzes every task for delegation and concurrency.
-4. Classifies tasks as parallel-delegable, sequential-delegable, original-AI-exclusive, or delegable-with-supervision.
-5. Recommends a platform, model class, exact model when verifiable, and effort setting for each external task.
-6. Requests user authorization before external delegation.
-7. Creates self-contained handoff packets with exact input/output paths.
-8. Tracks sessions, risks, blockers, incidents and recovery points.
-9. Verifies external outputs before integration.
-10. Audits the final result against the original contract.
+## Las 7 skills del plugin
 
-## Quick start
+| Skill | Propósito | Cuándo usarla |
+|---|---|---|
+| [`race-control`](skills/race-control/SKILL.md) | **Orquestador principal.** Triage proporcional (`Directo \| Estándar \| Multi-flujo`), contrato único, estado en disco, recuperación y cierre. | Flujo completo de cualquier proyecto o tarea compleja. |
+| [`auditar`](skills/auditar/SKILL.md) | **Verificación independiente.** Contexto limpio, criterios binarios, modo de verificación logrado, escapes anti-bucle y autorreparación monótona. | Al validar entregables o de forma independiente sobre cualquier archivo/cambio. |
+| [`delegar`](skills/delegar/SKILL.md) | **Delegación en 2 carriles.** Subagentes/enjambres nativos del host o bahía aislada externa con saneamiento `trust: unreviewed`. | Al repartir trabajo en paralelo o enviar un encargo a otra IA. |
+| [`explorar`](skills/explorar/SKILL.md) | **Investigación y diseño previo.** Búsqueda primero, pre-vuelo de canales, recuperación iterativa (máx. 3 ciclos) y lista blanca de cambios. | Antes de construir cuando hay incertidumbre técnica o documental. |
+| [`consejo`](skills/consejo/SKILL.md) | **Decisión de 4 voces.** *Arquitecto*, *Escéptico*, *Pragmático* y *Crítico* con postura previa anti-anclaje para decisiones ambiguas. | Bajo demanda ante disyuntivas arquitectónicas o estratégicas. |
+| [`aprender`](skills/aprender/SKILL.md) | **Retrospectiva controlada.** Extrae patrones al cierre (`guardar \| mejorar \| absorber \| descartar`) y promueve a tu configuración solo con tu aprobación. | Al terminar trabajos medianos/grandes o tras incidencias relevantes. |
+| [`selector-modelo`](skills/selector-modelo/SKILL.md) | **Selector multiplataforma de modelo y esfuerzo.** Ordena un encargo en bruto, recomienda plataforma/modelo/esfuerzo y genera el prompt autosuficiente listo para ejecutar o delegar en paralelo. | Antes de lanzar tareas pesadas, elegir proveedor o repartir trabajo en bahías externas. |
 
-1. Make this repository's `skills/` directory available to your compatible AI agent.
-2. Start with [skills/race-director/SKILL.md](skills/race-director/SKILL.md).
-3. The Race Director reads [protocols/quality-gates.md](protocols/quality-gates.md), then invokes relevant skills.
-4. Before execution, it must complete the delegation analysis in [skills/parallel-delegation/SKILL.md](skills/parallel-delegation/SKILL.md).
-5. It must obtain explicit authorization before sending tasks to external AIs.
-6. Use the templates in [templates/](templates/) to create project records and handoff packets.
+---
 
-No MCP server, proprietary runtime, automatic account connection, or network access is required by the core method. Platform-specific integrations are optional and must never be assumed.
+## Compatibilidad multiplataforma
 
-## The 14 skills
+Consulta [la matriz de plataformas](adapters/matriz-plataformas.md) para ver qué capacidades son nativas en cada entorno:
 
-| Skill | Purpose |
-|---|---|
-| [race-director](skills/race-director/SKILL.md) | Entry point, authority, planning and acceptance |
-| [race-control](skills/race-control/SKILL.md) | Global status and workstream coordination |
-| [session-manager](skills/session-manager/SKILL.md) | Session lifecycle and recovery |
-| [work-contract](skills/work-contract/SKILL.md) | Scope, constraints and acceptance contract |
-| [brainstorm](skills/brainstorm/SKILL.md) | Alternatives and premise testing |
-| [research](skills/research/SKILL.md) | Evidence-based research |
-| [solution-design](skills/solution-design/SKILL.md) | Architecture and solution design |
-| [parallel-delegation](skills/parallel-delegation/SKILL.md) | Task classification, dependency graph and concurrency |
-| [external-handoff](skills/external-handoff/SKILL.md) | Self-contained external task packets |
-| [independent-review](skills/independent-review/SKILL.md) | Skeptical review independent of authorship |
-| [incident-management](skills/incident-management/SKILL.md) | Risks, operational flags and corrective action |
-| [quality-control](skills/quality-control/SKILL.md) | Evidence-based verification and acceptance |
-| [knowledge-management](skills/knowledge-management/SKILL.md) | Decisions, rationale and continuity |
-| [resource-management](skills/resource-management/SKILL.md) | Capacity, concurrency, time, tokens and cost |
+- **Google Antigravity / Gemini:** [adaptador](adapters/antigravity.md) (soporte de subagentes/enjambres nativos y niveles `thinking_level`).
+- **Claude Code:** [adaptador](adapters/claude-code.md) + manifiesto [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) + [hooks opt-in opcionales](hooks/README.md).
+- **OpenAI Codex:** [adaptador](adapters/codex.md) + manifiesto [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json).
+- **OpenCode:** [adaptador](adapters/opencode.md).
+- **Manus AI:** [adaptador](adapters/manus.md).
+- **Estándar abierto (`agent-plugins.org`):** [`plugin.json`](plugin.json).
 
-## Operational protocols
+---
 
-- [Delegation protocol](protocols/delegation-protocol.md)
-- [Operational flags](protocols/flags.md)
-- [Model and effort selection](protocols/model-selection.md)
-- [Quality gates](protocols/quality-gates.md)
-- [Recovery protocol](protocols/recovery-protocol.md)
-- [Session lifecycle](protocols/session-lifecycle.md)
+## Personalización sin tocar el plugin
 
-## Delegation categories
+Si quieres aplicar reglas personales (idioma fijo, guía de marca, reglas base de formato, preferencias de presupuesto o catálogo propio de cuentas), copia [la plantilla de configuración de usuario](templates/config-usuario.ejemplo.md) fuera del repositorio (por ejemplo `~/.race-control.md` o `.race-control.md` en tu proyecto). El plugin la leerá si existe sin comprometer su portabilidad.
 
-- **A — Parallel-delegable:** independent tasks with ready inputs and isolated outputs.
-- **B — Sequential-delegable:** tasks that must wait for prerequisite results.
-- **C — Original-AI-exclusive:** global direction, integration, arbitration, scope changes and final acceptance.
-- **D — Delegable-with-supervision:** external execution whose results require explicit inspection, testing or approval.
+---
 
-The plan must show dependencies, simultaneous launch groups, critical path, resource conflicts, risk and recommended launch order. Delegation is optional; it is used only when it offers a concrete advantage.
+## Validación del repositorio
 
-## Model and effort recommendations
-
-For every proposed delegation, the plan must identify:
-- Recommended platform and task-specific capability.
-- Whether frontier-class intelligence is justified.
-- Exact model name only when the current selector or official documentation verifies it.
-- Native effort/reasoning setting (not an invented cross-platform equivalent).
-- A viable alternative and the reason for the recommendation.
-- Account, plan, tool-access, cost, privacy and availability caveats.
-- Verification date and source when the recommendation depends on current platform facts.
-
-Model names, rankings, quotas and effort controls change. See [protocols/model-selection.md](protocols/model-selection.md). Never treat the examples there as a permanent live catalog.
-
-## External task workspace
-
-A project can use this portable layout:
-
-```text
-workspaces/<project-id>/
-├── 00-project-charter.md
-├── 01-master-plan.md
-├── 02-task-register.md
-├── delegation/
-│   └── <task-id>/
-│       ├── INSTRUCTIONS.md
-│       ├── INPUTS/
-│       ├── REFERENCES/
-│       └── OUTPUT/
-├── integration/
-├── reviews/
-└── final-deliverables/
+```bash
+python tests/validar_plugin.py
 ```
 
-Paths are relative to the project root. Each external AI receives only the files and permissions needed for its task. It must return the requested files plus an execution report, decisions, assumptions, limitations, tests/evidence and unresolved issues.
-
-## Platform portability
-
-The core is Markdown and ordinary files. It can be adapted manually to Claude Code, Codex, Antigravity, OpenCode, Manus and other compatible AI systems. Installation conventions differ; follow each platform's current official documentation. Do not assume that a platform automatically discovers this repository's skills.
-
-## Detailed guides
-
-- [Installation by platform](docs/INSTALLATION.md)
-- [End-to-end operating workflow](docs/WORKFLOW.md)
-- [Delegation and handoff guide](docs/DELEGATION.md)
-- [Frequently asked questions](docs/FAQ.md)
-- [Contribution guidelines](CONTRIBUTING.md)
-
-## Repository map
-
-- `skills/` — 14 portable skill instructions.
-- `protocols/` — shared operational rules.
-- `templates/` — reusable project, session, handoff and audit documents.
-- `examples/` — illustrative workflows.
-
-## Independence
-
-RACE CONTROL is an independent project. It does not fork, wrap, modify, or depend on another plugin or repository. It contains no mandatory server or provider-specific runtime.
-
-## Limitations
-
-RACE CONTROL is an operating method, not an autonomous execution engine. It cannot grant itself access to external accounts, tools, repositories or local files. Those capabilities depend on the host AI platform and explicit user permissions. It does not guarantee that an external model's output is correct; verification remains mandatory.
-
-## Versioning
-
-See [CHANGELOG.md](CHANGELOG.md). The current release is 0.1.0, an initial implementation whose cross-platform behavior still requires practical validation.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+Verifica la coherencia de versiones (`2.0.0`), validez JSON de manifiestos, frontmatter de las 7 skills, límites estrictos de bytes/líneas, integridad de todos los enlaces internos y ausencia de rutas o datos privados. Los escenarios de cumplimiento están en [los escenarios de prueba](tests/escenarios.md).

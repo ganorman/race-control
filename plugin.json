@@ -1,22 +1,33 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "author": {"name": "RACE CONTROL contributors"},
-  "description": "Portable AI work orchestration: task analysis, model selection, delegation, session control, independent review and quality gates.",
+  "name": "race-control",
+  "version": "2.0.0",
+  "license": "MIT",
+  "author": {
+    "name": "RACE CONTROL contributors"
+  },
+  "description": "Metodología general, portable y multiplataforma de orquestación, verificación independiente, delegación en dos carriles y selección de modelos.",
+  "keywords": [
+    "orquestacion",
+    "delegacion",
+    "multi-agente",
+    "auditoria",
+    "calidad",
+    "skills"
+  ],
+  "skills": "./skills",
+  "agents": "./agents",
   "extensions": {
     "com.openai": {
       "interface": {
         "capabilities": [],
         "category": "Productivity",
-        "defaultPrompt": "Use RACE CONTROL to analyze this task, determine the execution plan, select suitable AI platforms and effort levels, and coordinate work under my authorization.",
+        "defaultPrompt": "Usa Race Control para clasificar esta tarea, definir el contrato y criterios de verificación, seleccionar modelos y esfuerzos si hace falta delegar y coordinar la ejecución bajo mi aprobación.",
         "developerName": "RACE CONTROL contributors",
-        "displayName": "RACE CONTROL",
-        "longDescription": "A portable, skills-based operating system for planning, delegating, coordinating, reviewing and accepting complex AI-assisted work. The originating AI retains global direction and final acceptance.",
-        "shortDescription": "AI work orchestration"
+        "displayName": "Race Control",
+        "longDescription": "Sistema operativo de trabajo asistido por IA en 4 capas, 100 % en español, neutral de proveedor y orientado a calidad y eficiencia: núcleo universal en Markdown, adaptadores por plataforma, módulos opt-in y perfiles de dominio.",
+        "shortDescription": "Orquestación y verificación multiplataforma"
       }
     }
-  },
-  "keywords": ["agent-orchestration", "delegation", "multi-agent", "quality-control", "skills"],
-  "license": "MIT",
-  "name": "race-control",
-  "version": "0.1.1"
+  }
 }
