@@ -15,13 +15,13 @@ Este caso ilustra el flujo completo de Race Control v2 en un proyecto real gené
 - **Aprobación:** el usuario aprueba contrato + plan de delegación en **un solo bloque**.
 
 ## 3. Selección de Modelo y Delegación en Paralelo (`selector-modelo` + `delegar`)
-Usando [el catálogo multiplataforma](references/catalogo-modelos.md):
+Usando [el catálogo multiplataforma](../references/catalogo-modelos.md):
 - **`E01` (Investigación comparativa web):** `Manus Max` (o `gemini-4-neon` `high` con búsqueda), ejecución `paralela`, verificación `estándar`, bahía aislada `bahia-e01/`.
 - **`E02` (Script Python + tests):** `Codex · GPT-6.2 Sol · medium-high` (o `gemini-4-neon · high` en subagente nativo con worktree), ejecución `paralela`, verificación `estricta`, superficie exclusiva `scripts/validar_backup.py` y `tests/`.
 - **`E03` (Documento operativo SOP):** Director (`Opus 5.5` o `gemini-4-carbon`, `medium`) integra el dato maestro de comandos y redacta tras recibir `E01`/`E02`.
 
 ## 4. Saneamiento, Auditoría e Integración (`auditar`)
-1. Al regresar `E01` de bahía externa, se valida `templates/retorno.md` (8 puntos) y se ejecuta el checklist de [seguridad externa](modules/seguridad-externa.md) (`trust: unreviewed`).
+1. Al regresar `E01` de bahía externa, se valida `templates/retorno.md` (8 puntos) y se ejecuta el checklist de [seguridad externa](../modules/seguridad-externa.md) (`trust: unreviewed`).
 2. En `E02` se corren las pruebas antes de auditar y se fija la línea base de `git diff`.
 3. Se lanza `agents/auditor.md` en contexto limpio para `E01`, `E02` y el conjunto final (`C4`). En `E02` detecta un `except Exception: pass` (fallo silencioso) → devuelve `NO PASA`, el ejecutor corrige sin debilitar tests, ronda 2 emite `PASA` (`modo: ejecutado`).
 

@@ -11,7 +11,7 @@ Skill bajo demanda para disyuntivas de arquitectura, alcance, producto o estrate
 
 - Hay 2 o más alternativas reales con compromisos difíciles (*tradeoffs*).
 - El costo de elegir mal es alto o difícil de revertir.
-- No la uses para tareas triviales ni para sustituir una búsqueda factual en [`explorar`](skills/explorar/SKILL.md).
+- No la uses para tareas triviales ni para sustituir una búsqueda factual en [`explorar`](../explorar/SKILL.md).
 
 ## 2. Protocolo en 5 pasos (con barrera anti-anclaje)
 

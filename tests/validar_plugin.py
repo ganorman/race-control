@@ -192,10 +192,12 @@ def check_links_and_privacy(errors: list[str]) -> None:
                 target_no_anchor = target.split("#", 1)[0]
                 if not target_no_anchor:
                     continue
-                if ".." in Path(target_no_anchor).parts:
-                    errors.append(f"Enlace relativo fragil '..' en {rel_path}: {target}")
+                try:
+                    resolved = (path.parent / target_no_anchor).resolve()
+                    resolved.relative_to(ROOT.resolve())
+                except ValueError:
+                    errors.append(f"Enlace sale del repositorio en {rel_path}: {target}")
                     continue
-                resolved = ROOT / target_no_anchor
                 if not resolved.exists():
                     errors.append(f"Enlace roto en {rel_path}: {target}")
 

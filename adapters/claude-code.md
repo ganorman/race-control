@@ -1,7 +1,7 @@
 # Adaptador: Anthropic Claude Code
 
 ## 1. Carga como plugin
-- El repositorio incluye [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) y [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json), exponiendo automáticamente las 7 skills y los 3 agentes.
+- El repositorio incluye [`../.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) y [`../.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json), exponiendo automáticamente las 7 skills y los 3 agentes.
 - Instalación directa en Claude Code:
   ```text
   /plugin install race-control --marketplace ganorman/race-control
@@ -17,5 +17,5 @@
 - Para corregir tras un fallo de auditoría, puedes reanudar al agente ejecutor existente manteniendo su contexto de trabajo, pero **cada ronda de auditoría usa un auditor nuevo**.
 
 ## 4. Hooks quirúrgicos opt-in (apagados por defecto)
-- Si deseas refuerzo determinista en proyectos de código con Claude Code, revisa [la guía de hooks opcionales](hooks/README.md) (`proteger_config_linter.py` y `revisar_secretos_commit.py`). Nunca son obligatorios para usar Race Control.
-- Si usas conectores que vuelcan archivos temporales locales con PII, recuerda limpiarlo al cierre según [seguridad externa](modules/seguridad-externa.md).
+- Si deseas refuerzo determinista en proyectos de código con Claude Code, revisa [la guía de hooks opcionales](../hooks/README.md) (`proteger_config_linter.py` y `revisar_secretos_commit.py`). Nunca son obligatorios para usar Race Control.
+- Si usas conectores que vuelcan archivos temporales locales con PII, recuerda limpiarlo al cierre según [seguridad externa](../modules/seguridad-externa.md).

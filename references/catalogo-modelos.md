@@ -3,7 +3,7 @@
 **Última actualización:** `2026-12-12`
 **Fuentes verificadas:** Artificial Analysis Intelligence Index v5.0.2 (`artificialanalysis.ai/models/releases/`) y documentación oficial de Anthropic, Google (Antigravity / Gemini), OpenAI (Codex), OpenCode y Manus AI.
 
-> **Principio rector:** Priorizar **calidad y eficiencia** según la complejidad de la tarea, nunca estrangular el resultado por defecto. Si el usuario desea optimizar límites de suscripción o cuota, puede activar opcionalmente [la guardia de presupuesto](modules/guardia-presupuesto.md).
+> **Principio rector:** Priorizar **calidad y eficiencia** según la complejidad de la tarea, nunca estrangular el resultado por defecto. Si el usuario desea optimizar límites de suscripción o cuota, puede activar opcionalmente [la guardia de presupuesto](../modules/guardia-presupuesto.md).
 > **Regla simétrica de frescura (30–60 días):** Este catálogo aplica la misma exigencia de verificación a **las 5 plataformas**. Si han pasado más de 30–60 días o un selector local muestra nombres distintos, verifica en las fuentes oficiales antes de despachar y **nunca inventes IDs, precios ni niveles de esfuerzo**.
 
 ---

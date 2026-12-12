@@ -30,6 +30,6 @@ Cuando explores un repositorio o corpus grande (directamente o mediante subagent
 ## 4. Higiene de supuestos y diseño accionable
 
 1. **Etiquetado obligatorio:** todo dato, contrato externo, comportamiento de API o restricción no probada directamente lleva la etiqueta **`[UNVERIFIED]`** (pasa a **`[ACK]`** solo tras verificación empírica).
-2. **Regla de cero decisiones abiertas:** si el destino es ejecución o implementación, resuelve primero las disyuntivas arquitectónicas (usando [`consejo`](skills/consejo/SKILL.md) si hay ambigüedad real) para que el ejecutor no improvise.
+2. **Regla de cero decisiones abiertas:** si el destino es ejecución o implementación, resuelve primero las disyuntivas arquitectónicas (usando [`consejo`](../consejo/SKILL.md) si hay ambigüedad real) para que el ejecutor no improvise.
 3. **Lista blanca explícita de escritura:** entrega una tabla exacta de **`Crear | Modificar | Eliminar`** con rutas reales verificadas y cita de símbolos/secciones existentes comprobados (no supuestos).
-4. **Revisión profunda opcional:** para proyectos críticos o muy grandes, carga [revisión profunda](modules/revision-profunda.md) (lectores en contexto limpio y pre-vuelo de criterios) antes de aprobar.
+4. **Revisión profunda opcional:** para proyectos críticos o muy grandes, carga [revisión profunda](../../modules/revision-profunda.md) (lectores en contexto limpio y pre-vuelo de criterios) antes de aprobar.

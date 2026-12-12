@@ -13,5 +13,5 @@
   - **`BYOK`:** cuando prefieras usar tus propias claves de proveedor.
 
 ## 3. Retorno e integración
-- Exige siempre al final del prompt el retorno estructurado de [`templates/retorno.md`](templates/retorno.md) con enlaces/fuentes verificables.
-- Todo artefacto descargado desde Manus entra bajo `trust: unreviewed` según [seguridad externa](modules/seguridad-externa.md) y pasa por [`auditar`](skills/auditar/SKILL.md) antes de integrarse.
+- Exige siempre al final del prompt el retorno estructurado de [`../templates/retorno.md`](../templates/retorno.md) con enlaces/fuentes verificables.
+- Todo artefacto descargado desde Manus entra bajo `trust: unreviewed` según [seguridad externa](../modules/seguridad-externa.md) y pasa por [`auditar`](../skills/auditar/SKILL.md) antes de integrarse.

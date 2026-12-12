@@ -20,5 +20,5 @@ bahia-<id-encargo>/
    - Bash/Linux/macOS: `find . -type f -exec sha256sum {} +`
 2. **Guardia de carpeta en la primera línea del prompt:** instruye al ejecutor externo a verificar `pwd` / carpeta actual antes de crear o editar cualquier archivo y a **detenerse si no coincide** con la ruta de `bahia-<id-encargo>`.
 3. **Al regreso:** compara el inventario para confirmar que no se modificó `entrada/` ni archivos fuera de `salida/`.
-4. **Saneamiento obligatorio:** pasa toda salida de `salida/` por [seguridad externa](modules/seguridad-externa.md) antes de ejecutar [`auditar`](skills/auditar/SKILL.md).
+4. **Saneamiento obligatorio:** pasa toda salida de `salida/` por [seguridad externa](./seguridad-externa.md) antes de ejecutar [`auditar`](../skills/auditar/SKILL.md).
 5. **Nota de alcance:** el inventario de hashes detecta cambios dentro de la bahía, pero no lecturas fuera de ella si la herramienta tuvo permisos más amplios; por eso nunca copies secretos ni repositorios privados completos dentro de una bahía.

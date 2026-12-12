@@ -11,7 +11,7 @@ Skill opcional para capturar conocimiento útil al cerrar un trabajo o resolver 
 
 - **Cero auto-promoción silenciosa:** ninguna lección se convierte en regla permanente sin aprobación explícita del usuario.
 - **Separación de alcance:** distingue siempre entre aprendizaje **del proyecto actual** y aprendizaje **general/personal** (en `.race-control.md` o `~/.race-control.md`).
-- **Regla anti-inflación:** ninguna regla nueva puede entrar al propio plugin sin un caso de prueba concreto que **falle sin ella y pase con ella** (registrable en [los escenarios de prueba](tests/escenarios.md)).
+- **Regla anti-inflación:** ninguna regla nueva puede entrar al propio plugin sin un caso de prueba concreto que **falle sin ella y pase con ella** (registrable en [los escenarios de prueba](../../tests/escenarios.md)).
 
 ## 2. Flujo de destilación al cierre
 

@@ -10,5 +10,5 @@ Este archivo define las invariantes internas para mantener el repositorio limpio
    - Cada skill especialista (`auditar`, `delegar`, `explorar`, `consejo`, `aprender`, `selector-modelo`): máximo **6,500 bytes** y **110 líneas**.
    - Si una sección crece por detalles operativos, muévela a `modules/`, `profiles/` o `references/` y enlázala bajo demanda.
 5. **Regla de valor verificable:** ninguna regla o restricción nueva puede entrar al núcleo sin un escenario en [la matriz de escenarios](tests/escenarios.md) que falle sin ella y pase con ella.
-6. **Rutas portables:** usa siempre rutas relativas desde la raíz del plugin (por ejemplo `templates/contrato.md`, `references/catalogo-modelos.md`), nunca rutas relativas frágiles tipo `../../`.
+6. **Rutas portables (estándar relativo al archivo):** todo enlace Markdown interno debe resolverse de forma relativa al archivo que lo contiene (por ejemplo `../../references/catalogo-modelos.md` desde `skills/*/SKILL.md` o `../modules/...` desde `adapters/*.md`) y permanecer dentro del repositorio.
 7. **Validación obligatoria antes de cualquier commit:** ejecutar `python tests/validar_plugin.py` y confirmar `0` errores y consistencia de versión (`2.0.0`).

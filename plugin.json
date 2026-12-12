@@ -1,12 +1,20 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "race-control",
+  "displayName": "Race Control",
   "version": "2.0.0",
   "license": "MIT",
   "author": {
     "name": "RACE CONTROL contributors"
   },
+  "homepage": "https://github.com/ganorman/race-control",
+  "repository": "https://github.com/ganorman/race-control",
   "description": "Metodología general, portable y multiplataforma de orquestación, verificación independiente, delegación en dos carriles y selección de modelos.",
+  "suggestedPrompts": [
+    "Usa race-control para planificar y ejecutar este proyecto con criterios binarios",
+    "Usa selector-modelo para elegir plataforma, modelo y esfuerzo y preparar el prompt",
+    "Usa auditar para verificar este entregable de forma independiente"
+  ],
   "keywords": [
     "orquestacion",
     "delegacion",

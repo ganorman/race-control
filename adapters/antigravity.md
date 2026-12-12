@@ -1,12 +1,12 @@
 # Adaptador: Google Antigravity y Gemini
 
 ## 1. Carga y uso
-- Copia o enlaza la carpeta `race-control` en tu directorio global o de proyecto de skills/plugins de Antigravity.
+- Monta o enlaza la carpeta completa `race-control` como plugin nativo en `~/.gemini/config/plugins/race-control` (para que cada skill conserve acceso relativo a `../../references/`, `../../modules/` y `../../templates/`). Evita enlazar skills sueltas sin el resto del plugin.
 - Activa la skill raíz `race-control` para dirigir proyectos completos, o invoca directamente `auditar`, `delegar`, `explorar`, `consejo`, `aprender` o `selector-modelo`.
 
 ## 2. Modelos y control de esfuerzo (`thinking_level`)
 - Selector nativo bajo la caja de prompt o `thinking_level` (`minimal`, `low`, `medium`, `high`, `xhigh`).
-- Recomendaciones base (detalle completo en [el catálogo](references/catalogo-modelos.md)):
+- Recomendaciones base (detalle completo en [el catálogo](../references/catalogo-modelos.md)):
   - **Dirección / código / agentes complejos:** `gemini-4-neon` (`high` o `xhigh`).
   - **Arquitectura crítica / auditoría exigente:** `gemini-4-carbon` (`medium` o `high`).
   - **Exploración paralela / extracción rápida:** `gemini-4-hydrogen` (`low` a `high`).
