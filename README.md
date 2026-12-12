@@ -34,7 +34,7 @@ Race Control parte de un principio simple: **la calidad y la eficiencia van prim
 Consulta [la matriz de plataformas](adapters/matriz-plataformas.md) para ver qué capacidades son nativas en cada entorno:
 
 - **Google Antigravity / Gemini:** [adaptador](adapters/antigravity.md) (soporte de subagentes/enjambres nativos y niveles `thinking_level`).
-- **Claude Code:** [adaptador](adapters/claude-code.md) + manifiesto [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) + [hooks opt-in opcionales](hooks/README.md).
+- **Claude Code:** [adaptador](adapters/claude-code.md) + manifiestos [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) / [`marketplace.json`](.claude-plugin/marketplace.json) + [hooks opt-in opcionales](hooks/README.md). Instalación directa: `/plugin install race-control --marketplace ganorman/race-control`.
 - **OpenAI Codex:** [adaptador](adapters/codex.md) + manifiesto [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json).
 - **OpenCode:** [adaptador](adapters/opencode.md).
 - **Manus AI:** [adaptador](adapters/manus.md).

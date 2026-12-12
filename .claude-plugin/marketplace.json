@@ -1,0 +1,14 @@
+{
+  "name": "race-control",
+  "description": "Race Control: metodología general, multiplataforma y verificable en español para dirigir trabajo con IA, delegar en paralelo y auditar artefactos reales.",
+  "owner": {
+    "name": "RACE CONTROL contributors"
+  },
+  "plugins": [
+    {
+      "name": "race-control",
+      "source": "./",
+      "description": "Metodología general, multiplataforma y verificable para orquestar trabajo complejo con IA, auditar artefactos reales, delegar en paralelo y elegir modelo y esfuerzo."
+    }
+  ]
+}

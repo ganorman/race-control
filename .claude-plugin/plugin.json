@@ -5,7 +5,15 @@
   "author": {
     "name": "RACE CONTROL contributors"
   },
+  "homepage": "https://github.com/ganorman/race-control",
+  "repository": "https://github.com/ganorman/race-control",
   "license": "MIT",
-  "skills": "./skills",
-  "agents": "./agents"
+  "keywords": [
+    "metodologia",
+    "orquestacion",
+    "delegacion",
+    "auditoria",
+    "multiplataforma",
+    "espanol"
+  ]
 }

@@ -1,8 +1,12 @@
 # Adaptador: Anthropic Claude Code
 
 ## 1. Carga como plugin
-- El repositorio incluye [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json), declarando `./skills` y `./agents`.
-- También puedes copiar la carpeta o instalarla en tu ruta de plugins/skills de Claude Code.
+- El repositorio incluye [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) y [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json), exponiendo automáticamente las 7 skills y los 3 agentes.
+- Instalación directa en Claude Code:
+  ```text
+  /plugin install race-control --marketplace ganorman/race-control
+  ```
+- También puedes añadirlo desde terminal (`claude plugin marketplace add ganorman/race-control` y `claude plugin install race-control@race-control`) o enlazar una copia local.
 
 ## 2. Modelos y control de esfuerzo
 - Comandos nativos: `/model` y `/effort` (`low`, `medium`, `high`, `xhigh`, `max`), o selector en la app de escritorio.
