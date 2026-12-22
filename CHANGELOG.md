@@ -2,7 +2,7 @@
 
 ## 2.1.0 — 2026-12-21
 Cambios derivados de la evaluación de la v2.0.0 en un trabajo real (9 recomendaciones):
-- **Auditor y lector de solo verificación:** `agents/auditor.md` (con `Bash` para ejecutar pruebas) y `agents/lector.md` declaran `tools` sin herramientas de edición; el validador exige una lista blanca exacta (auditor: `Read, Grep, Glob, Bash`; lector: `Read, Grep, Glob`) y `adapters/claude-code.md` explica el campo.
+- **Auditor y lector de solo verificación:** `agents/auditor.md` (con `Bash` para ejecutar pruebas) y `agents/lector.md` declaran `tools` sin herramientas de edición; el validador exige una lista blanca exacta (auditor: `Read, Grep, Glob, Bash`; lector: `Read, Grep, Glob`), sin duplicados, y `adapters/claude-code.md` explica el campo.
 - **Carril 1b de `delegar`:** sesiones paralelas del host (cuándo usar sesión frente a subagente, reanudación y respaldo si el host no deja abrirla); `adapters/claude-code.md` documenta las sesiones de la app de escritorio y el bloqueo en turnos automáticos.
 - **Plantilla de contrato:** nuevas secciones "Formatos y reglas compartidas" (obligatoria en `Multi-flujo`, con IDs), "Decisiones" y "Plan de encargos"; la plantilla de encargo cita las reglas por ID sin reescribirlas.
 - **Un worktree por ejecutor** cuando comparten pruebas, build o git (`delegar` §1, con comando `git worktree add`).

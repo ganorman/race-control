@@ -169,8 +169,11 @@ def check_agent_tools(errors: list[str]) -> None:
             continue
         meta = parse_frontmatter(path.read_text(encoding="utf-8")) or {}
         raw = meta.get("tools", "").strip().strip("[]")
-        tools = {t.strip().strip("\"'") for t in raw.split(",") if t.strip()}
-        if tools != expected:
+        listed = [t.strip().strip("\"'") for t in raw.split(",") if t.strip()]
+        tools = set(listed)
+        if len(listed) != len(tools):
+            errors.append(f"agents/{name}.md: 'tools' repite herramientas: {listed}")
+        elif tools != expected:
             errors.append(
                 f"agents/{name}.md: 'tools' debe ser exactamente {sorted(expected)}, "
                 f"se encontro {sorted(tools)}"
