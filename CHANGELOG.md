@@ -9,6 +9,7 @@ Cambios derivados de la evaluación de la v2.0.0 en un trabajo real (9 recomenda
 - **Entrega al usuario en el carril 2:** pasos para abrir la carpeta en la herramienta externa, dónde pegar el prompt, qué permisos aceptar o rechazar y qué avisar al terminar (`modules/bahia-manual.md` §3).
 - **Estado vivo del proyecto** antes del contrato en `Estándar` y `Multi-flujo` (o `explorar`).
 - **Convivencia con otros orquestadores** y precedencia frente al archivo de instrucciones del proyecto.
+- **Documentación:** README con novedades, instalación y actualización en Claude Code, flujo de uso y tabla de los 3 agentes; comando de instalación corregido en el README y en `adapters/claude-code.md`.
 - **Coherencia cruzada** extendida a archivos de control y documentación del producto; el **límite de uso** se trata como pausa (`Pausa/Replan`, `BLOQUEADO` desde cualquier estado activo) con reanudación del mismo agente, o de uno nuevo con el estado en disco si el host no lo permite, y planeando la auditoría final con la guardia de presupuesto.
 - `[UNVERIFIED]` en `omitClaudeMd: true` de los adaptadores y pasos verificables de apertura de la bahía en `adapters/antigravity.md`.
 - Nuevos escenarios `E-11` a `E-20` en `tests/escenarios.md`.

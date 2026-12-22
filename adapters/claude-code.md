@@ -2,11 +2,13 @@
 
 ## 1. Carga como plugin
 - El repositorio incluye [`../.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) y [`../.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json), exponiendo automáticamente las 7 skills y los 3 agentes.
-- Instalación directa en Claude Code:
+- Instalación dentro de Claude Code:
   ```text
-  /plugin install race-control --marketplace ganorman/race-control
+  /plugin marketplace add ganorman/race-control
+  /plugin install race-control@race-control
   ```
-- También puedes añadirlo desde terminal (`claude plugin marketplace add ganorman/race-control` y `claude plugin install race-control@race-control`) o enlazar una copia local.
+- Desde terminal: `claude plugin marketplace add ganorman/race-control` y `claude plugin install race-control@race-control`, o enlaza una copia local.
+- Actualizar: `claude plugin marketplace update race-control` y `claude plugin update race-control@race-control`; abre una sesión nueva para que cargue la versión instalada (las sesiones abiertas conservan la anterior).
 
 ## 2. Modelos y control de esfuerzo
 - Comandos nativos: `/model` y `/effort` (`low`, `medium`, `high`, `xhigh`, `max`), o selector en la app de escritorio.
