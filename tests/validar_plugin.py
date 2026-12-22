@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_VERSION = "2.0.0"
+EXPECTED_VERSION = "2.1.0"
 
 EXPECTED_SKILLS = [
     "race-control",
@@ -157,6 +157,23 @@ def check_skills(errors: list[str]) -> list[tuple[str, int, int, int]]:
     return metrics
 
 
+def check_agent_tools(errors: list[str]) -> None:
+    """Auditor y lector son de solo verificacion: sin herramientas de edicion."""
+    forbidden = {"write", "edit", "notebookedit"}
+    for name, required in (("auditor", {"bash"}), ("lector", set())):
+        path = ROOT / "agents" / f"{name}.md"
+        if not path.is_file():
+            continue
+        meta = parse_frontmatter(path.read_text(encoding="utf-8")) or {}
+        tools = {t.strip().lower() for t in re.split(r"[,\[\]]", meta.get("tools", "")) if t.strip()}
+        if not tools:
+            errors.append(f"agents/{name}.md debe declarar 'tools' en su frontmatter")
+        if tools & forbidden:
+            errors.append(f"agents/{name}.md declara herramientas de edicion: {sorted(tools & forbidden)}")
+        if not required <= tools:
+            errors.append(f"agents/{name}.md debe declarar {sorted(required)} en 'tools'")
+
+
 def check_required_files(errors: list[str]) -> None:
     for rel in REQUIRED_FILES:
         if not (ROOT / rel).is_file():
@@ -208,9 +225,10 @@ def main() -> int:
     check_versions_in_docs(errors)
     metrics = check_skills(errors)
     check_required_files(errors)
+    check_agent_tools(errors)
     check_links_and_privacy(errors)
 
-    print("=== Metricas de Skills (Race Control v2.0.0) ===")
+    print("=== Metricas de Skills (Race Control v2.1.0) ===")
     print(f"{'Skill':<18} {'Bytes':>8} {'Lineas':>8} {'Palabras':>10}")
     print("-" * 48)
     for name, nbytes, lines, words in metrics:
@@ -223,7 +241,7 @@ def main() -> int:
             print(f" - {err}")
         return 1
 
-    print("\nOK: 0 errores. Plugin Race Control v2.0.0 validado correctamente.")
+    print("\nOK: 0 errores. Plugin Race Control v2.1.0 validado correctamente.")
     return 0
 
 

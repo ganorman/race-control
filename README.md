@@ -1,4 +1,4 @@
-# Race Control v2.0.0
+# Race Control v2.1.0
 
 **Metodología general, portable y multiplataforma para dirigir trabajo complejo con IA, verificar artefactos reales, delegar en paralelo y elegir modelo y esfuerzo sin fricción.**
 
@@ -54,4 +54,4 @@ Si quieres aplicar reglas personales (idioma fijo, guía de marca, reglas base d
 python tests/validar_plugin.py
 ```
 
-Verifica la coherencia de versiones (`2.0.0`), validez JSON de manifiestos, frontmatter de las 7 skills, límites estrictos de bytes/líneas, integridad de todos los enlaces internos y ausencia de rutas o datos privados. Los escenarios de cumplimiento están en [los escenarios de prueba](tests/escenarios.md).
+Verifica la coherencia de versiones (`2.1.0`), validez JSON de manifiestos, frontmatter de las 7 skills, límites estrictos de bytes/líneas, integridad de todos los enlaces internos y ausencia de rutas o datos privados. Los escenarios de cumplimiento están en [los escenarios de prueba](tests/escenarios.md).

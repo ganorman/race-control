@@ -22,6 +22,21 @@
 | `C1` | `<criterio verificable y completo respecto a P1..Pn>` | `producto` | `<comando / inspección / render>` |
 | `C2` | `<criterio>` | `producto | control | apoyo` | `<método>` |
 
-## 5. Aprobación única
+## 5. Formatos y reglas compartidas (obligatoria en `Multi-flujo`)
+Fíjalas antes de abrir encargos paralelos; los encargos las citan por ID y no las reescriben.
+
+| ID | Regla o formato (columnas, unidades, moneda, bordes de rangos, nombres, fechas) | Dueño |
+|---|---|---|
+| `F1` | `<regla o formato compartido>` | `<quién la mantiene>` |
+
+## 6. Decisiones
+- `D1:` `<decisión tomada durante el trabajo, con motivo y fecha>`
+
+## 7. Plan de encargos
+| ID | Entregable | Ejecución (`paralela \| secuencial \| exclusiva-director`) | Verificación (`estándar \| estricta`) | Quién (plataforma · modelo · esfuerzo) |
+|---|---|---|---|---|
+| `E01` | `<entregable>` | `<eje>` | `<eje>` | `<ejecutor>` |
+
+## 8. Aprobación única
 - **Estado:** `BORRADOR | APROBADO`
 - **Paradas permitidas tras aprobar:** solo acción irreversible, envío externo sensible, ruptura del plan o encargo fuera de alcance.

@@ -1,6 +1,7 @@
 ---
 name: "lector"
 description: "Lector previo de planes y contratos en contexto limpio con tres lentes seleccionables: simplicidad, paráfrasis ingenua y crítico de poda."
+tools: Read, Grep, Glob
 ---
 
 # Agente Lector Previo de Planes

@@ -14,6 +14,7 @@ CONTEXTO: <datos clave suficientes; nada implícito>
 TAREA: <pasos concretos>
 ENTRADAS: <rutas de solo lectura en entrada/ o repo>
 RESTRICCIONES: <idioma, formato, prohibido inventar datos, prohibido modificar fuera de salida/>
+REGLAS COMPARTIDAS: <cita por ID (F1, F2, D1…) las del contrato; no las reescribas ni las parafrasees. Si una regla falta o se contradice, detente e informa>
 ENTREGABLE: <archivos exactos en salida/ + RETORNO.md siguiendo los 8 puntos de retorno>
 CRITERIO DE CALIDAD:
 - C1: <criterio binario verificable>
