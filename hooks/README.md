@@ -18,7 +18,7 @@ Estos scripts **no forman parte del núcleo portable** y están **apagados por d
         "hooks": [
           {
             "type": "command",
-            "command": "python \"<RUTA_PLUGIN>/./proteger_config_linter.py\""
+            "command": "python \"<RUTA_PLUGIN>/hooks/proteger_config_linter.py\""
           }
         ]
       },
@@ -27,7 +27,7 @@ Estos scripts **no forman parte del núcleo portable** y están **apagados por d
         "hooks": [
           {
             "type": "command",
-            "command": "python \"<RUTA_PLUGIN>/./revisar_secretos_commit.py\""
+            "command": "python \"<RUTA_PLUGIN>/hooks/revisar_secretos_commit.py\""
           }
         ]
       }

@@ -3,13 +3,14 @@
 
 from __future__ import annotations
 
+import ast
 import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_VERSION = "2.1.0"
+EXPECTED_VERSION = "2.2.0"
 
 EXPECTED_SKILLS = [
     "race-control",
@@ -29,8 +30,10 @@ REQUIRED_FILES = [
     "LICENSE",
     "plugin.json",
     ".claude-plugin/plugin.json",
+    ".claude-plugin/marketplace.json",
     ".codex-plugin/plugin.json",
     "references/catalogo-modelos.md",
+    "references/verificacion-por-tipo.md",
     "agents/ejecutor.md",
     "agents/auditor.md",
     "agents/lector.md",
@@ -58,17 +61,33 @@ REQUIRED_FILES = [
     "hooks/README.md",
     "hooks/proteger_config_linter.py",
     "hooks/revisar_secretos_commit.py",
+    "tools/README.md",
+    "tools/verificar_office.py",
+    "tools/office_win.ps1",
     "examples/proyecto-mixto.md",
     "tests/escenarios.md",
 ]
 
 FORBIDDEN_PATTERNS = [
-    ("ruta local Windows", re.compile(r"C:\\\\?Users\\\\?", re.IGNORECASE)),
-    ("unidad local privada", re.compile(r"(?<![A-Za-z])" + chr(98) + r":\\", re.IGNORECASE)),
-    ("marca corporativa privada", re.compile(r"\bBar" + r"rick\b", re.IGNORECASE)),
-    ("proyecto privado", re.compile(r"\bkairos" + r"-suite\b", re.IGNORECASE)),
-    ("nombre propio privado", re.compile(r"\bGer" + r"ardo\b", re.IGNORECASE)),
+    ("ruta local Windows", re.compile(r"[A-Za-z]:\\+Users\\+", re.IGNORECASE)),
+    ("ruta local macOS", re.compile(r"(?<![A-Za-z0-9_])/Users/[A-Za-z0-9._-]+/")),
+    ("ruta local Linux", re.compile(r"(?<![A-Za-z0-9_])/home/[A-Za-z0-9._-]+/")),
 ]
+
+
+def load_privacy_patterns() -> list[tuple[str, re.Pattern[str]]]:
+    patterns = list(FORBIDDEN_PATTERNS)
+    blocklist = ROOT / ".race-control-privacy-blocklist.txt"
+    if blocklist.is_file():
+        for idx, raw_line in enumerate(blocklist.read_text(encoding="utf-8").splitlines(), start=1):
+            line = raw_line.strip()
+            if not line or line.startswith("#"):
+                continue
+            try:
+                patterns.append((f"blocklist local:{idx}", re.compile(line, re.IGNORECASE)))
+            except re.error:
+                patterns.append((f"blocklist local:{idx}", re.compile(re.escape(line), re.IGNORECASE)))
+    return patterns
 
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 
@@ -96,14 +115,36 @@ def check_json_manifests(errors: list[str]) -> None:
         if data.get("name") != "race-control":
             errors.append(f"Nombre incorrecto en {path.relative_to(ROOT)}: {data.get('name')!r}")
 
+    marketplace = ROOT / ".claude-plugin" / "marketplace.json"
+    if not marketplace.is_file():
+        errors.append("Falta manifiesto: .claude-plugin/marketplace.json")
+    else:
+        try:
+            mp_data = json.loads(marketplace.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"JSON invalido en .claude-plugin/marketplace.json: {exc}")
+        else:
+            if mp_data.get("name") != "race-control":
+                errors.append(
+                    f"Nombre incorrecto en .claude-plugin/marketplace.json: {mp_data.get('name')!r}"
+                )
+            plugins = mp_data.get("plugins")
+            if not isinstance(plugins, list) or not plugins:
+                errors.append(".claude-plugin/marketplace.json debe contener lista 'plugins' no vacia")
+            elif not any(isinstance(p, dict) and p.get("name") == "race-control" for p in plugins):
+                errors.append(".claude-plugin/marketplace.json no incluye entrada 'race-control'")
+
 
 def check_versions_in_docs(errors: list[str]) -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    agents_doc = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
     if EXPECTED_VERSION not in readme:
         errors.append(f"README.md no menciona version {EXPECTED_VERSION}")
     if f"## {EXPECTED_VERSION}" not in changelog:
         errors.append(f"CHANGELOG.md no tiene entrada ## {EXPECTED_VERSION}")
+    if EXPECTED_VERSION not in agents_doc:
+        errors.append(f"AGENTS.md no menciona version {EXPECTED_VERSION}")
 
 
 def parse_frontmatter(text: str) -> dict[str, str] | None:
@@ -158,7 +199,15 @@ def check_skills(errors: list[str]) -> list[tuple[str, int, int, int]]:
 
 
 def check_agent_tools(errors: list[str]) -> None:
-    """Auditor y lector son de solo verificacion: lista blanca exacta de `tools`."""
+    """Valida frontmatter de los 3 agentes y lista blanca exacta de `tools` en auditor/lector."""
+    for agent_name in ("ejecutor", "auditor", "lector"):
+        path = ROOT / "agents" / f"{agent_name}.md"
+        if not path.is_file():
+            continue
+        meta = parse_frontmatter(path.read_text(encoding="utf-8"))
+        if not meta or meta.get("name") != agent_name or not meta.get("description"):
+            errors.append(f"Frontmatter YAML invalido o incompleto en agents/{agent_name}.md")
+
     allowed = {
         "auditor": {"Read", "Grep", "Glob", "Bash"},
         "lector": {"Read", "Grep", "Glob"},
@@ -180,6 +229,19 @@ def check_agent_tools(errors: list[str]) -> None:
             )
 
 
+def check_python_syntax(errors: list[str]) -> None:
+    """Comprueba sintaxis Python (ast.parse) en hooks/, tools/ y tests/."""
+    for folder in ("hooks", "tools", "tests"):
+        base = ROOT / folder
+        if not base.is_dir():
+            continue
+        for py_file in sorted(base.glob("*.py")):
+            try:
+                ast.parse(py_file.read_text(encoding="utf-8"), filename=str(py_file.relative_to(ROOT)))
+            except SyntaxError as exc:
+                errors.append(f"Error de sintaxis en {py_file.relative_to(ROOT)}: {exc}")
+
+
 def check_required_files(errors: list[str]) -> None:
     for rel in REQUIRED_FILES:
         if not (ROOT / rel).is_file():
@@ -193,15 +255,18 @@ def check_required_files(errors: list[str]) -> None:
 
 
 def check_links_and_privacy(errors: list[str]) -> None:
+    patterns = load_privacy_patterns()
     for path in sorted(ROOT.rglob("*")):
         if not path.is_file() or ".git" in path.parts:
+            continue
+        if path.name == ".race-control-privacy-blocklist.txt":
             continue
         if path.suffix.lower() not in {".md", ".json", ".py"}:
             continue
         text = path.read_text(encoding="utf-8")
         rel_path = path.relative_to(ROOT)
 
-        for label, pat in FORBIDDEN_PATTERNS:
+        for label, pat in patterns:
             if pat.search(text):
                 errors.append(f"Dato privado ({label}) detectado en {rel_path}")
 
@@ -232,6 +297,7 @@ def main() -> int:
     metrics = check_skills(errors)
     check_required_files(errors)
     check_agent_tools(errors)
+    check_python_syntax(errors)
     check_links_and_privacy(errors)
 
     print(f"=== Metricas de Skills (Race Control v{EXPECTED_VERSION}) ===")

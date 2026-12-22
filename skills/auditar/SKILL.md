@@ -1,6 +1,6 @@
 ---
 name: "auditar"
-description: "Auditoría independiente sobre artefactos reales con contexto limpio, criterios binarios cerrados, modo de verificación logrado, escapes anti-bucle y autorreparación monótona."
+description: "Auditoría independiente sobre artefactos reales con contexto limpio, criterios binarios cerrados, clases de entregable, disputa exprés, escapes anti-bucle y contención al tope."
 ---
 
 # Auditar — Verificación Independiente
@@ -9,33 +9,31 @@ Skill autónoma (invocable desde `race-control` o directamente sobre cualquier a
 
 ## 1. Preparación obligatoria (antes de invocar al auditor)
 
-1. **Criterios binarios cerrados:** confirma la lista de criterios `PASA | NO PASA` (máx. 12 recomendados; si el usuario no entregó lista, redacta una breve y explícita antes de revisar). Si hay datos externos sin comprobar, márcalos `[UNVERIFIED]`.
-2. **Pre-verificación real:**
-   - **En código:** ejecuta pruebas, linters y compilación antes de auditar; fija la línea base de cambios (`git diff <base>` + archivos nuevos sin rastrear) sin alterar el staging del usuario.
-   - **En documentos / datos / SOPs:** carga el perfil aplicable en `profiles/` y verifica el archivo real (render, fórmulas, enlaces o estructura).
+1. **Clases y techo de criterios:**
+   - **`producto`:** entregable pedido o hacia terceros; techo recomendado **12 criterios** (+ coherencia en `Multi-flujo`), máx. **3 rondas**.
+   - **`control`:** script/herramienta que solo verifica al producto; **3–5 casos de aceptación cerrados**, máx. **2 rondas**. Nunca apliques criterios del producto a la herramienta que lo mide ([`software.md`](../../profiles/software.md) §0).
+   - **`apoyo`:** documento interno auxiliar; máx. **5 criterios**.
+2. **Pre-verificación y pre-corrida sin gastar ronda:**
+   - **En código:** corre pruebas, linters y el comando de regresión antes de invocar al auditor; si fallan, devuelve al ejecutor **sin consumir ronda**. Fija la línea base (`git diff <base>` + archivos nuevos sin rastrear) sin alterar el staging.
+   - **En documentos / datos / SOPs:** carga el perfil aplicable en `profiles/` y sigue [verificación por tipo](../../references/verificacion-por-tipo.md) (si hay fuentes web, exige copia en `fuentes/LEEME.md`).
 3. **Frontera de confianza:** si el artefacto proviene de una IA externa o contiene fuentes web, aplica primero [seguridad externa](../../modules/seguridad-externa.md) (`trust: unreviewed`).
 
 ## 2. Ejecución independiente (contexto limpio)
 
-1. Lanza [el agente auditor](../../agents/auditor.md) en un subagente limpio (sin el razonamiento del autor ni historial de construcción; en Claude Code u otros hosts que lo soporten, excluye instrucciones de proyecto si el adaptador lo indica).
-2. **Regla fail-closed:**
-   - Si el subagente falla, reintenta una vez; si vuelve a fallar, registra **`no ejecutado`** (jamás lo cuentes como aprobado).
-   - Si la plataforma actual no soporta subagentes con contexto limpio, declara obligatoriamente el banner **`AUDITORÍA NO INDEPENDIENTE`** al inicio del informe (o sugiere ejecutar la auditoría en otra plataforma que sí los soporte).
-3. El auditor verifica cada criterio contra el artefacto real usando [la plantilla de auditoría](../../templates/auditoria.md) y emite:
-   - **Veredicto por criterio:** `PASA | NO PASA | NO VERIFICABLE` (cualquier `NO VERIFICABLE` bloquea la aceptación salvo revisión humana explícita).
-   - **Modo de verificación logrado:** `ejecutado | renderizado | captura | solo-código | lectura-estática` (prohibido presentar lectura de código como prueba viva).
-   - **Aceptación en destino:** `VERIFICADO | FALLIDO | NO EJECUTADO | NO APLICA` (distinta de las pruebas locales).
+1. Lanza [el agente auditor](../../agents/auditor.md) en un subagente limpio (sin razonamiento del autor ni historial). Desde la **ronda 2**, entrega un **foco** (criterios fallidos + cambios), delega la regresión al comando de regresión cuando exista y fija un tope acotado de alcance/tiempo (si se agota, reporta qué verificó y qué faltó sin desperdiciar ronda). Para entregables irreversibles críticos, evalúa **árbitro doble** ([revisión profunda](../../modules/revision-profunda.md) §5).
+2. **Regla fail-closed:** si el subagente falla, reintenta una vez; si vuelve a fallar, registra **`no ejecutado`** (jamás aprobado). Si el host no soporta subagentes limpios, exige banner **`AUDITORÍA NO INDEPENDIENTE`**.
+3. El auditor actualiza [la bitácora de auditoría](../../templates/auditoria.md) con `Veredicto global: APROBADO | RECHAZADO`, veredicto por criterio (`PASA | NO PASA | NO VERIFICABLE | DEFECTUOSO`), **modo logrado** (`ejecutado | renderizado | captura | solo-código | lectura-estática`) y **aceptación en destino** (`VERIFICADO | FALLIDO | NO EJECUTADO | NO APLICA`).
 
-## 3. Resolución de hallazgos, escapes y anti-bucle
+## 3. Resolución, escapes y contención al tope
 
-1. **4 salidas explícitas ante cada hallazgo:**
-   - `CORREGIR`: fallo real; vuelve al ejecutor con lista acotada (corregir ≠ rellenar el texto ni debilitar o borrar pruebas/aserciones).
-   - `DISPUTAR`: solo válido con **evidencia verificable** (ruta, línea, salida real). Queda registrado como `Settled` si el desacuerdo queda cerrado para no reabrirlo en la siguiente ronda.
-   - `ESCALAR`: la verificación requiere evidencia fuera del archivo o decisión del usuario.
-   - `DESCARTAR`: hallazgo menor no bloqueante aceptado explícitamente.
-2. **Memoria `Settled` vs `Fixed`:** los hallazgos `Settled` (disputa aceptada o riesgo asumido) no se reabren en rondas posteriores; los marcados como **`Fixed`** nunca se cierran por confianza y se re-verifican (si reaparecen, indican regresión).
-3. **Escapes sin romper el contrato:**
-   - `DEFECTUOSO`: el criterio es ambiguo, imposible o contradictorio con la realidad.
-   - `OSCILACIÓN`: arreglar A rompe B de forma cíclica entre rondas.
-   - `ESCALADO`: requiere prueba externa inaccesible al auditor.
-4. **Tope y autorreparación monótona:** máximo **3 rondas** por defecto (2 en herramientas auxiliares de control). Durante la corrección, si un error se repite, oscila o requiere tocar archivos fuera del alcance aprobado, **detente y escala**. Tras 2 rondas fallidas en un mismo criterio, cambia de enfoque o sube de modelo/esfuerzo con [`selector-modelo`](../selector-modelo/SKILL.md).
+1. **4 salidas explícitas (corregir ≠ rellenar, recortar ni ampliar):**
+   - `CORREGIR`: solo arregla los `NO PASA` (no observaciones ni borrar contenido pedido ni debilitar tests).
+   - `DISPUTAR`: solo con **evidencia abrible** (ruta, línea, salida real). Si **solo** quedan disputas y el entregable no cambió, lanza un auditor nuevo en **disputa exprés** sin consumir ronda.
+   - `ESCALAR`: cuando la prueba es verbal o inaccesible al auditor (nunca disputes lo no abrible) o requiere decisión humana.
+   - `DESCARTAR`: observación menor no bloqueante aceptada explícitamente.
+2. **Memoria `Settled` vs `Fixed`:** `Settled` no se reabre; `Fixed` siempre se re-verifica.
+3. **Escapes fuera del loop (sin consumir rondas ni escalada de modelo; van primero en revisión humana):**
+   - `DEFECTUOSO` (solo lo declara el auditor con prueba objetiva de dos lecturas opuestas o imposibilidad).
+   - `OSCILACIÓN` (arreglar A rompe B cíclicamente).
+   - `ESCALADO` (evidencia externa/verbal fuera del alcance del auditor).
+4. **Tope y contención de derivados:** tras 2 fallos seguidos en un criterio, cambia de enfoque o sube de modelo ([`selector-modelo`](../selector-modelo/SKILL.md)). Al llegar al tope de rondas, clasifica cada pendiente en **(a) bloquea el producto** o **(b) no bloquea** (va a *Pendientes aceptados*). Presenta los `(a)` con **costo acumulado** y 3 opciones: aceptar con salvaguarda, **1 encargo derivado** o replanificar. Un derivado exige OK humano, tiene **1 ronda**, cubre solo los `(a)` y **no engendra otro derivado**.
