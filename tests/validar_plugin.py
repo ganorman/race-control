@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED_VERSION = "2.0.0"
+EXPECTED_VERSION = "2.1.0"
 
 EXPECTED_SKILLS = [
     "race-control",
@@ -157,6 +157,29 @@ def check_skills(errors: list[str]) -> list[tuple[str, int, int, int]]:
     return metrics
 
 
+def check_agent_tools(errors: list[str]) -> None:
+    """Auditor y lector son de solo verificacion: lista blanca exacta de `tools`."""
+    allowed = {
+        "auditor": {"Read", "Grep", "Glob", "Bash"},
+        "lector": {"Read", "Grep", "Glob"},
+    }
+    for name, expected in allowed.items():
+        path = ROOT / "agents" / f"{name}.md"
+        if not path.is_file():
+            continue
+        meta = parse_frontmatter(path.read_text(encoding="utf-8")) or {}
+        raw = meta.get("tools", "").strip().strip("[]")
+        listed = [t.strip().strip("\"'") for t in raw.split(",") if t.strip()]
+        tools = set(listed)
+        if len(listed) != len(tools):
+            errors.append(f"agents/{name}.md: 'tools' repite herramientas: {listed}")
+        elif tools != expected:
+            errors.append(
+                f"agents/{name}.md: 'tools' debe ser exactamente {sorted(expected)}, "
+                f"se encontro {sorted(tools)}"
+            )
+
+
 def check_required_files(errors: list[str]) -> None:
     for rel in REQUIRED_FILES:
         if not (ROOT / rel).is_file():
@@ -208,9 +231,10 @@ def main() -> int:
     check_versions_in_docs(errors)
     metrics = check_skills(errors)
     check_required_files(errors)
+    check_agent_tools(errors)
     check_links_and_privacy(errors)
 
-    print("=== Metricas de Skills (Race Control v2.0.0) ===")
+    print(f"=== Metricas de Skills (Race Control v{EXPECTED_VERSION}) ===")
     print(f"{'Skill':<18} {'Bytes':>8} {'Lineas':>8} {'Palabras':>10}")
     print("-" * 48)
     for name, nbytes, lines, words in metrics:
@@ -223,7 +247,7 @@ def main() -> int:
             print(f" - {err}")
         return 1
 
-    print("\nOK: 0 errores. Plugin Race Control v2.0.0 validado correctamente.")
+    print(f"\nOK: 0 errores. Plugin Race Control v{EXPECTED_VERSION} validado correctamente.")
     return 0
 
 

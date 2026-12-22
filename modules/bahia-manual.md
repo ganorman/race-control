@@ -22,3 +22,13 @@ bahia-<id-encargo>/
 3. **Al regreso:** compara el inventario para confirmar que no se modificó `entrada/` ni archivos fuera de `salida/`.
 4. **Saneamiento obligatorio:** pasa toda salida de `salida/` por [seguridad externa](./seguridad-externa.md) antes de ejecutar [`auditar`](../skills/auditar/SKILL.md).
 5. **Nota de alcance:** el inventario de hashes detecta cambios dentro de la bahía, pero no lecturas fuera de ella si la herramienta tuvo permisos más amplios; por eso nunca copies secretos ni repositorios privados completos dentro de una bahía.
+
+## 3. Entrega al usuario (bloque listo para pegar)
+
+Entrega al usuario estos cuatro pasos, con la ruta absoluta de `bahia-<id-encargo>`:
+1. **Abrir la carpeta** en la herramienta externa: con el comando de línea de la herramienta si existe (compruébalo en su ayuda o documentación; no lo inventes); si no, con su menú "Abrir carpeta" o "Abrir proyecto". Debe quedar como carpeta de trabajo.
+2. **Dónde pegar:** el prompt autosuficiente va en el chat o panel del agente de esa herramienta, no en un terminal ni en un archivo. Su primera línea es la guardia de carpeta: si la herramienta no confirma la ruta correcta, no la dejes escribir.
+3. **Permisos:** acepta leer y escribir solo dentro de la bahía; rechaza accesos fuera de ella, instalación de paquetes, red no pedida y borrados o movimientos masivos. Prefiere permitir por sesión antes que "siempre".
+4. **Al terminar:** avisa al Director de Carrera con la ruta de `salida/RETORNO.md` y cualquier pregunta que el ejecutor dejó abierta.
+
+Los detalles por herramienta (comando, nombre del panel) van en su adaptador de `adapters/` solo si están verificados; si no, márcalos `[UNVERIFIED]`.

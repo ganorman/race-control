@@ -1,6 +1,6 @@
 {
   "name": "race-control",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Metodología general, multiplataforma y verificable para orquestar trabajo complejo con IA, auditar artefactos reales, delegar en paralelo y elegir modelo y esfuerzo.",
   "keywords": [
     "orquestacion",
