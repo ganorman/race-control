@@ -13,7 +13,7 @@
 - Advertencia de variables de entorno: si `CLAUDE_CODE_EFFORT_LEVEL` o `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` están activas en `settings.json`, anulan el enrutamiento por agente. Verifica y avisa al usuario antes de asumir que aplicaron.
 
 ## 3. Subagentes y contexto limpio
-- Lanza `agents/auditor.md` mediante la herramienta de subagente configurando aislamiento de contexto limpio (en definiciones específicas de Claude Code se recomienda `omitClaudeMd: true` y herramientas de solo lectura/verificación).
+- Lanza `agents/auditor.md` mediante la herramienta de subagente configurando aislamiento de contexto limpio (en definiciones específicas de Claude Code se recomienda `omitClaudeMd: true` `[UNVERIFIED]` (no se pudo confirmar en el host) y herramientas de solo lectura/verificación).
 - Para corregir tras un fallo de auditoría, puedes reanudar al agente ejecutor existente manteniendo su contexto de trabajo, pero **cada ronda de auditoría usa un auditor nuevo**.
 - **Campo `tools`:** `agents/auditor.md` (`Read, Grep, Glob, Bash`) y `agents/lector.md` (`Read, Grep, Glob`) lo declaran en el frontmatter como lista separada por comas, el mismo formato de otros agentes de plugins de Claude Code. Limita las herramientas del subagente en lugar de depender solo del prompt: sin `Write`, `Edit` ni `NotebookEdit`. `Bash` se mantiene en el auditor para ejecutar pruebas y aun así puede escribir en disco, por eso conserva su regla de solo verificación. Otras plataformas pueden ignorar o traducir el campo `[UNVERIFIED]`; sin él, la restricción depende solo del prompt.
 
