@@ -1,4 +1,4 @@
-# Race Control v2.1.0
+# Race Control v2.2.0
 
 **Metodología general, portable y multiplataforma para dirigir trabajo complejo con IA, verificar artefactos reales, delegar en paralelo y elegir modelo y esfuerzo sin fricción.**
 
@@ -6,19 +6,16 @@ Race Control parte de un principio simple: **la calidad y la eficiencia van prim
 
 ---
 
-## Novedades en v2.1.0
+## Novedades en v2.2.0
 
-La versión 2.0.0 se probó de punta a punta en un proyecto real de varios flujos: una aplicación local completa construida con una sesión paralela, tres subagentes ejecutores, una IA externa en bahía aislada, un lector previo y cinco rondas de auditoría independiente. La 2.1.0 recoge las 9 recomendaciones de esa evaluación:
+Esta versión corrige fallos de seguridad, validación y coherencia interna detectados en la auditoría de la v2.1.0, e incorpora las mejores prácticas de verificación real, contención anti-bucle e integridad de bahía externa manteniendo intacta la arquitectura ligera y multiplataforma en 4 capas:
 
-- **Auditor y lector de solo verificación, impuesto por herramientas:** declaran `tools` sin herramientas de edición y el validador exige la lista blanca exacta. Comprobado en Claude Code: ninguno de los dos puede crear archivos.
-- **Carril 1b de delegación:** sesiones paralelas del host (cuándo usar una sesión en lugar de un subagente, cómo reanudarla y qué hacer si el host no permite abrirla).
-- **Contrato más sólido:** secciones de *Formatos y reglas compartidas* (obligatoria en `Multi-flujo`), *Decisiones* y *Plan de encargos*. Los encargos citan las reglas por ID en vez de reescribirlas.
-- **Un worktree por ejecutor** cuando dos ejecutores comparten pruebas, build o git.
-- **Entrega guiada a la IA externa:** cómo abrir la carpeta, dónde pegar el prompt, qué permisos aceptar o rechazar y qué avisar al terminar.
-- **Estado vivo del proyecto antes del contrato**, para que el contrato no nazca sobre una foto vieja.
-- **Convivencia con otros orquestadores** y precedencia del archivo de instrucciones del proyecto.
-- **Coherencia cruzada ampliada** a los archivos de control y a la documentación, y **recuperación ante el límite de uso** sin perder la ronda en curso.
-- **10 escenarios de prueba nuevos** (`E-11` a `E-20`).
+- **Integridad y privacidad endurecidas (P0):** `tests/validar_plugin.py` elimina cadenas privadas y usa solo patrones genéricos (+ lista local gitignored opcional), valida `.claude-plugin/marketplace.json`, versión en `AGENTS.md`, frontmatter de los 3 agentes y sintaxis Python (`ast.parse`); `hooks/README.md` corrige las rutas `/hooks/*.py` y `hooks/revisar_secretos_commit.py` soporta `git -C <dir> commit` sin fallar abierto.
+- **Auditoría más rigurosa y sin bucles:** `agents/auditor.md` resuelve disputas con evidencia, prohíbe inventar métodos/mutantes y exige `DEFECTUOSO` con doble prueba objetiva; `agents/ejecutor.md` prohíbe rellenar, recortar o ampliar alcance y reproduce hallazgos antes de corregir; `templates/auditoria.md` evoluciona a bitácora acumulada multi-ronda con veredicto global limpio (`APROBADO | RECHAZADO`).
+- **Criterios blindados y contención al tope:** método cerrado y cotejo contra dato externo, criterio de completitud `P1..Pn`, pre-vuelo ejecutable obligatorio en `Multi-flujo`, clases `producto | control | apoyo` (con sección dedicada a herramientas de control en `profiles/software.md`), pre-corrida de regresión sin gastar ronda, disputa exprés sin consumir ronda, clasificación `(a)/(b)` al tope con derivado único de 1 ronda y árbitro doble opt-in.
+- **Verificación real por tipo y perfiles accionables:** nueva guía [`references/verificacion-por-tipo.md`](references/verificacion-por-tipo.md) (12 tipos), criterios de partida con método cerrado en los 5 `profiles/*.md` y nueva utilidad opt-in multiplataforma [`tools/verificar_office.py`](tools/README.md) (stdlib Python 3 + fallback LibreOffice + puente COM opcional solo en Windows).
+- **Bahía externa y PII en origen:** copia de despacho de `ENCARGO.md` e inventario SHA-256 ampliado guardados fuera de la bahía, exclusión de `_borrador/`, escalada al host tras 2 fallos, delegación en tarea suelta con mini contrato, pregunta única `Delegable` y minimización de PII en conectores.
+- **6 escenarios de prueba nuevos** (`E-21` a `E-26`).
 
 Detalle completo en el [CHANGELOG](CHANGELOG.md).
 
@@ -75,7 +72,7 @@ Ejemplo trabajado: [proyecto mixto con documento operativo y script de validaci�
 1. **Núcleo universal (`skills/`, `agents/`, `templates/`):** 100 % Markdown, cero dependencias obligatorias, neutral de plataforma y de sistema operativo.
 2. **Adaptadores de plataforma (`adapters/`):** guías ligeras y manifiestos nativos para **Google Antigravity / Gemini**, **Claude Code**, **OpenAI Codex**, **OpenCode** y **Manus AI**.
 3. **Módulos opcionales (`modules/`):** apagados por defecto (*opt-in*). Actívalos solo cuando los necesites: control de cuota o presupuesto, bahía manual aislada, revisión profunda previa y seguridad o saneamiento de contenido externo.
-4. **Perfiles de dominio (`profiles/`):** guías bajo demanda según el entregable (`software`, `investigacion`, `documentos-oficina`, `propuestas`, `operaciones-sop`).
+4. **Perfiles de dominio (`profiles/`):** guías bajo demanda según el entregable (`software`, `investigacion`, `documentos-oficina`, `propuestas`, `operaciones-sop`), complementadas por [verificación por tipo](references/verificacion-por-tipo.md) y utilidades opt-in en [`tools/`](tools/README.md).
 
 ---
 
@@ -125,13 +122,13 @@ python tests/validar_plugin.py
 ```
 
 Verifica:
-- la coherencia de versiones (`2.1.0`) y la validez JSON de los manifiestos;
-- el frontmatter de las 7 skills y la lista blanca exacta de `tools` del auditor y del lector;
-- los límites de bytes y líneas de cada skill;
+- la coherencia de versiones (`2.2.0`) y la validez JSON de los manifiestos (incluido `marketplace.json`);
+- el frontmatter de las 7 skills y los 3 agentes, más la lista blanca exacta de `tools` del auditor y del lector;
+- los límites de bytes y líneas de cada skill y la sintaxis Python (`ast.parse`) de `hooks/`, `tools/` y `tests/`;
 - que todos los enlaces internos funcionen;
-- que no haya rutas ni datos privados.
+- que no haya rutas locales ni datos privados (patrones genéricos + blocklist local opcional gitignored).
 
-Los escenarios de cumplimiento (`E-01` a `E-20`) están en [los escenarios de prueba](tests/escenarios.md).
+Los escenarios de cumplimiento (`E-01` a `E-26`) están en [los escenarios de prueba](tests/escenarios.md).
 
 ---
 
